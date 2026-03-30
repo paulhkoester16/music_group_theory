@@ -6,7 +6,8 @@ from pymusicxml import (
     Part,
     Measure,
     Note,
-    Rest
+    Rest,
+    Duration
 )
 from pymusicxml.score_components import pad_with_rests
 
@@ -21,6 +22,13 @@ r2d = {
     "E3": 1/3,
     "S": 0.25
 }
+
+def _float_to_dur(number):
+    dur = number
+    if _nearest_frac(number) == _nearest_frac(1/3):
+        dur = Duration("eighth", tuplet_ratio=(3, 2))
+    return dur
+
 
 def _nearest_frac(number):
     # we have to split long notes into tied notes when durations don't map to easy musicxml durations
@@ -78,12 +86,11 @@ def big_ugly_func(time_sig, cells):
                         new_n["ties"] = "stop"
                     N1.append(new_n)
             N1.append(old_n)
+
         N = N1
         cnt += 1
         if cnt > 5:
             raise ValueError("Stopping infinite loop")
-        print(N)
-
 
     # correct for durations that don't have a natural single note duration
     allowed_durations = sorted([float(x) for x in r2d.values()])
@@ -123,6 +130,7 @@ def big_ugly_func(time_sig, cells):
         if cnt > 5:
             raise ValueError("Can't resolve all durations.")
 
+
     M = {}
     for n in N:
         if n["measure"] not in M:
@@ -136,7 +144,7 @@ def big_ugly_func(time_sig, cells):
     measures = {}
     for k, v in M.items():
         for n in v:
-            n["xmlnote"] = Note(n["note"], n["dur"], ties=n.get("ties", None))
+            n["xmlnote"] = Note(n["note"], _float_to_dur(n["dur"]), ties=n.get("ties", None))
         
         # last_end = max(n["measure_pos_end"] for n in v)
         # remaining_rest = numerator - last_end
