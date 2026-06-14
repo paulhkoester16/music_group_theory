@@ -19,9 +19,20 @@ r2d = {
     "H": 2.0,
     "Q": 1.0,
     "E": 0.5,
-    "E3": 1/3,
     "S": 0.25
 }
+
+def _add_dots(r2d):
+    temp = {}
+    for k, v in r2d.items():
+        temp[k] = v
+        temp[f"{k}."] = v * 1.5
+        temp[f"{k}.."] = v * 1.5 * 1.5
+    return temp
+
+r2d = _add_dots(r2d)
+r2d["E3"] = 1/3
+
 
 def _float_to_dur(number):
     dur = number
