@@ -1,15 +1,33 @@
+[build-system]
+requires = ["setuptools>=78.1.0", "wheel>=0.45.1", "setuptools-scm"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+packages = ["music_group_theory"]
+
 [project]
 name = "music_group_theory"
 version = "0.1.0"
-description = "Add your description here"
+description = "Tools for generating musical patterns"
 readme = "README.md"
 requires-python = ">=3.12"
 dependencies = [
     # "musicxml",
     "pymusicxml",
+
+]
+
+[dependency-groups]
+dev = [
+    "coverage>=7.8.0",
     "ruff>=0.11.2",
     "pytest",
-    "coverage>=7.8.0",
-    "ipykernel>=6.29.5",
     "pytest-cov>=6.1.1",
+    "toml>=0.10.2"
+]
+
+local_dev = [
+    "ipykernel>=6.29.5",
+    "IPython",
+    "jupyterlab"
 ]
